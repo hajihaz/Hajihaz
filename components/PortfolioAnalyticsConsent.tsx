@@ -60,7 +60,7 @@ export default function PortfolioAnalyticsConsent(){
    <aside className="portfolio-analytics-control" aria-label="Optional portfolio analytics">
     {show?<div role="group" aria-label="Portfolio visitor analytics permission">
       <strong>Optional site analytics</strong>
-      <p>Allow optional page-visit measurement through Vercel Analytics? We restrict this to this portfolio's public home page and exclude forms, messages and private projects. Change your choice anytime.</p>
+      <p>Allow optional page-visit measurement through Vercel Analytics? We restrict this to the public portfolio home page and exclude forms, messages and private projects. Change your choice anytime.</p>
       <div className="portfolio-analytics-actions">
        <button type="button" onClick={()=>update('yes')}>Allow analytics</button>
        <button type="button" onClick={()=>update('no')}>No thanks</button>
