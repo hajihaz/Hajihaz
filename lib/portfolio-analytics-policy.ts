@@ -8,5 +8,12 @@ export function safePortfolioAnalyticsUrl(raw:string,expectedOrigin:string):stri
  }catch{return null}
 }
 export function analyticsPrivacySignal(dnt:string|null|undefined,gpc:boolean|undefined):boolean {
- return dnt==='1'||gpc===true;
+ return dnt==='1'||dnt==='yes'||gpc===true;
+}
+
+/** Re-check at dispatch, not just at hydration; a denied or unavailable
+ * preference must never enable an already-loaded provider. */
+export function canSendPortfolioAnalytics(readChoice:()=>string|null,dnt:string|null|undefined,gpc:boolean|undefined):boolean{
+ if(analyticsPrivacySignal(dnt,gpc))return false;
+ try{return readChoice()==='yes';}catch{return false;}
 }
